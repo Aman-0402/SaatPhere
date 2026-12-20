@@ -76,7 +76,6 @@ export default function App() {
 
         {page === "main" && (
           <>
-            <Head title="Plan your wedding" text="Choose what you need. The cost, the days and your to-do dates update as you go." image="s4" />
             <Planner />
           </>
         )}

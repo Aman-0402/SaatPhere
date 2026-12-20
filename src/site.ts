@@ -28,6 +28,16 @@ export const LEVELS = [
   { id: "grand", name: "Grand", factor: 1.6, about: "Heavy florals, custom sets and live counters." },
 ] as const;
 
+/** Extras, priced once for the whole wedding. Sample prices. */
+export const EXTRAS = [
+  { id: "drone", name: "Drone video", price: 15000 },
+  { id: "car", name: "Vintage car for the couple", price: 12000 },
+  { id: "invites", name: "Video invitation", price: 3000 },
+  { id: "cold-fire", name: "Cold fireworks entry", price: 8000 },
+  { id: "drinks", name: "Welcome drinks counter", price: 18000 },
+  { id: "rooms", name: "Guest room desk", price: 10000 },
+] as const;
+
 /** Colour themes. `main` and `second` are the flowers, `drape` the cloth, `metal` the frames. */
 export const PALETTES = [
   { id: "marigold", name: "Marigold", main: "#f59a0b", second: "#ffd23f", drape: "#b3123f", metal: "#e7b45a" },

@@ -39,5 +39,7 @@ test("the message carries the plan", () => {
   assert.match(text, /Name: Ria\n/);
   assert.match(text, /Not fixed yet/);
   assert.match(text, /Website estimate: Rs 65,000/);
+  assert.doesNotMatch(text, /budget/);
+  assert.match(planMessage("SaatPhere", { name: "Ria", date: "", guests: 200, level: "Classic", palette: "Rose", lines: [], total: 0, budget: 800000 }), /My budget: Rs 8,00,000/);
   assert.match(whatsappUrl("9852104967", text), /^https:\/\/wa\.me\/919852104967\?text=Wedding%20enquiry/);
 });

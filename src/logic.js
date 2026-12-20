@@ -54,7 +54,7 @@ export const checklist = (jobs, today, date) =>
   });
 
 export function planMessage(place, plan) {
-  const { date, guests, level, palette, lines, total, name } = plan;
+  const { date, guests, level, palette, lines, total, name, budget } = plan;
   return [
     `Wedding enquiry for ${place}`,
     `Name: ${name.trim()}`,
@@ -63,6 +63,7 @@ export function planMessage(place, plan) {
     `Style: ${level}, ${palette} colours`,
     ...lines.map((l) => `- ${l.name}: about ${rupees(l.cost)}`),
     `Website estimate: ${rupees(total)}`,
+    ...(budget ? [`My budget: ${rupees(budget)}`] : []),
     "Please tell me if you are free on these dates.",
   ].join("\n");
 }
