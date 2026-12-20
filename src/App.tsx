@@ -1,12 +1,13 @@
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DEVELOPER, FUNCTIONS, LEVELS, PALETTES, PLACE } from "./site";
-import { rupees, whatsappUrl } from "./logic.js";
-import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
+import { whatsappUrl } from "./logic.js";
+import { photo, Pic, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { Stage } from "./Stage";
 import { Planner } from "./Planner";
+import { Budget, Calls, Week } from "./Home";
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about planning a wedding.`);
@@ -21,13 +22,6 @@ const STATS = [
 ];
 const WORDS = ["Baraat", "Haldi", "Mehendi", "Sangeet", "Varmala", "Phere", "Vidaai"];
 const STEPS: [string, string][] = [["Plan it here", "Pick functions, guests and style. See the rough cost and your dates."], ["Send on WhatsApp", "The whole plan reaches the planner in one message."], ["Meet and confirm", "Visit, see samples and fix the price in writing."]];
-const HANDLE: [string, string][] = [
-  ["Venue and decor", "Hall or lawn shortlist, mandap, stage, flowers and lights."],
-  ["Food", "Caterer, menu tasting, live counters and water."],
-  ["People", "Pandit, photographer, band, DJ, mehendi artists and makeup."],
-  ["Guests", "Invitations, rooms, pick-ups and a welcome desk."],
-];
-
 export default function App() {
   useFx();
   useFlair();
@@ -71,34 +65,9 @@ export default function App() {
               </div>
             </Stage>
 
-            <div className="py-4"><PhotoStrip names={PICTURES} /></div>
-
-            <section className="wrap py-14">
-              <h2 className="title" data-reveal>Five functions, one team</h2>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                {FUNCTIONS.map((f, i) => (
-                  <li key={f.id} data-reveal data-tilt className="overflow-hidden rounded-lg border border-line bg-white">
-                    <a href={href(`plan/?f=${f.id}`)} className="block h-full">
-                      <img src={photo(`${f.id}-${PALETTES[i % PALETTES.length].id}`)} alt="" width={1100} height={825} loading="lazy" decoding="async" className="h-auto w-full" />
-                      <div className="p-4">
-                        <h3 className="font-display text-2xl font-bold">{f.name}</h3>
-                        <p className="text-muted">{f.about}</p>
-                        <p className="mt-2 font-bold text-wine">From {rupees(f.base)}</p>
-                      </div>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm text-muted">Pictures are 3D previews of decor ideas, not photos of past events. Prices are samples.</p>
-            </section>
-
-            <Stats items={STATS} />
-            <section className="wrap py-14">
-              <h2 className="title" data-reveal>What we take off your hands</h2>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {HANDLE.map(([title, text]) => <li key={title} data-reveal data-tilt className="visit-card"><h3>{title}</h3><p>{text}</p></li>)}
-              </ul>
-            </section>
+            <Week />
+            <Budget />
+            <Calls />
             <Marquee words={WORDS} />
             <Steps title="How it works" steps={STEPS} />
             {band}

@@ -15,11 +15,11 @@ export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };
 // Sample prices in rupees. `base` covers decor, staff and coordination; `perGuest` covers food.
 // `day` counts from the wedding day: -1 is the day before.
 export const FUNCTIONS = [
-  { id: "mehendi", name: "Mehendi", day: -2, time: "3 pm to 7 pm", base: 35000, perGuest: 250, about: "Low seating, cushions, umbrellas and artists for the hands." },
-  { id: "haldi", name: "Haldi", day: -1, time: "10 am to 1 pm", base: 25000, perGuest: 200, about: "Marigold walls, brass pots and an easy-to-clean floor." },
-  { id: "sangeet", name: "Sangeet", day: -1, time: "7 pm to 11 pm", base: 75000, perGuest: 550, about: "Dance floor, lights, sound, DJ and the family performances." },
-  { id: "phera", name: "Phera", day: 0, time: "At the muhurat", base: 90000, perGuest: 650, about: "Mandap, havan, pandit coordination and the baraat welcome." },
-  { id: "reception", name: "Reception", day: 1, time: "7 pm onwards", base: 80000, perGuest: 700, about: "Stage for the couple, dining tables and photo corners." },
+  { id: "mehendi", name: "Mehendi", day: -2, time: "3 pm to 7 pm", base: 35000, perGuest: 250, about: "Low seating, cushions, umbrellas and artists for the hands.", includes: ["Mehendi artists for bride and guests", "Cushion seating and umbrellas", "Chaat and juice counter"] },
+  { id: "haldi", name: "Haldi", day: -1, time: "10 am to 1 pm", base: 25000, perGuest: 200, about: "Marigold walls, brass pots and an easy-to-clean floor.", includes: ["Marigold backdrop and brass pots", "Easy-to-clean flooring and towels", "Yellow dress-code welcome"] },
+  { id: "sangeet", name: "Sangeet", day: -1, time: "7 pm to 11 pm", base: 75000, perGuest: 550, about: "Dance floor, lights, sound, DJ and the family performances.", includes: ["Dance floor, lights and sound", "DJ and a choreographer for the family", "Dinner counters"] },
+  { id: "phera", name: "Phera", day: 0, time: "At the muhurat", base: 90000, perGuest: 650, about: "Mandap, havan, pandit coordination and the baraat welcome.", includes: ["Mandap, havan items and pandit", "Baraat welcome and band", "Varmala stage"] },
+  { id: "reception", name: "Reception", day: 1, time: "7 pm onwards", base: 80000, perGuest: 700, about: "Stage for the couple, dining tables and photo corners.", includes: ["Couple stage and flower arch", "Dining tables and live counters", "Photo corner"] },
 ] as const;
 
 export const LEVELS = [

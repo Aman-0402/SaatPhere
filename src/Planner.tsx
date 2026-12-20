@@ -11,12 +11,16 @@ const today = () => {
 const params = new URLSearchParams(location.search);
 const startFn = FUNCTIONS.find((f) => f.id === params.get("f"))?.id;
 const startPalette = PALETTES.find((p) => p.id === params.get("p"))?.id ?? "marigold";
+// The home page budget hands over its choices.
+const startList = params.get("fs")?.split(",");
+const startGuests = Math.min(1000, Math.max(50, Number(params.get("g")) || 300));
+const startLevel = LEVELS.find((l) => l.id === params.get("l"))?.id ?? "classic";
 
 /** Pick functions, guests and style: see the cost, the days and what to do by when, then send it on WhatsApp. */
 export function Planner() {
-  const [chosen, setChosen] = useState<FunctionId[]>(() => (startFn && !["phera", "reception"].includes(startFn) ? [startFn, "phera", "reception"] : ["phera", "reception"]));
-  const [guests, setGuests] = useState(300);
-  const [level, setLevel] = useState<LevelId>("classic");
+  const [chosen, setChosen] = useState<FunctionId[]>(() => startList ? FUNCTIONS.map((f) => f.id).filter((id) => startList.includes(id)) : (startFn && !["phera", "reception"].includes(startFn) ? [startFn, "phera", "reception"] : ["phera", "reception"]));
+  const [guests, setGuests] = useState(startGuests);
+  const [level, setLevel] = useState<LevelId>(startLevel);
   const [palette, setPalette] = useState<PaletteId>(startPalette);
   const [date, setDate] = useState("");
 
