@@ -2,11 +2,12 @@ import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DEVELOPER, FUNCTIONS, LEVELS, PALETTES, PLACE } from "./site";
 import { whatsappUrl } from "./logic.js";
 import { photo, Pic, useFx, Words } from "./fx";
-import { Band, Faq, Gallery, Steps } from "./sections";
+import { Band, Faq, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { Stage } from "./Stage";
 import { Planner } from "./Planner";
+import { Looks } from "./Looks";
 import { Budget, Calls, Week } from "./Home";
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
@@ -101,8 +102,7 @@ export default function App() {
 
         {page === "gallery" && (
           <>
-            <Head title="Decor ideas" text="3D previews of each function in different colours." image="s2" />
-            <Gallery names={[...PICTURES, ...FUNCTIONS.flatMap((f) => [`${f.id}-marigold`, `${f.id}-rose`, `${f.id}-royal`])]} />
+            <Looks />
             {band}
           </>
         )}

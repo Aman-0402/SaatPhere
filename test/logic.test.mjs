@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, checklist, daysBetween, estimate, planMessage, schedule, whatsappUrl } from "../src/logic.js";
+import { addDays, checklist, daysBetween, estimate, looksMessage, planMessage, schedule, whatsappUrl } from "../src/logic.js";
 
 const FUNCTIONS = [
   { id: "haldi", name: "Haldi", day: -1, base: 25000, perGuest: 200 },
@@ -42,4 +42,8 @@ test("the message carries the plan", () => {
   assert.doesNotMatch(text, /budget/);
   assert.match(planMessage("SaatPhere", { name: "Ria", date: "", guests: 200, level: "Classic", palette: "Rose", lines: [], total: 0, budget: 800000 }), /My budget: Rs 8,00,000/);
   assert.match(whatsappUrl("9852104967", text), /^https:\/\/wa\.me\/919852104967\?text=Wedding%20enquiry/);
+});
+
+test("the shortlist message lists each look", () => {
+  assert.match(looksMessage("SaatPhere", ["Haldi, Rose", "Phera, Mint"]), /wedding:\n- Haldi, Rose\n- Phera, Mint\nPlease/);
 });

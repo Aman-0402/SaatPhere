@@ -49,8 +49,6 @@ export function Band({ image, title, children }: { image: string; title: string;
     </section>
   );
 }
-
-/** Photo wall with a lightbox. Arrow keys move, Escape closes. Plain dialog, so focus is handled by the browser. */
 export function Gallery({ names }: { names: string[] }) {
   const box = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState(0);

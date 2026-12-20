@@ -67,3 +67,10 @@ export function planMessage(place, plan) {
     "Please tell me if you are free on these dates.",
   ].join("\n");
 }
+
+/**
+ * @param {string} place
+ * @param {string[]} looks
+ */
+export const looksMessage = (place, looks) =>
+  [`Hello ${place}, I like these looks for my wedding:`, ...looks.map((l) => `- ${l}`), "Please tell me what they would cost."].join("\n");
