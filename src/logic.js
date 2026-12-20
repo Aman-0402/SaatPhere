@@ -74,3 +74,35 @@ export function planMessage(place, plan) {
  */
 export const looksMessage = (place, looks) =>
   [`Hello ${place}, I like these looks for my wedding:`, ...looks.map((l) => `- ${l}`), "Please tell me what they would cost."].join("\n");
+
+/**
+ * @param {number} hour 0 to 23, Indian time
+ * @param {number} opens
+ * @param {number} closes
+ */
+export function openState(hour, opens, closes) {
+  const open = hour >= opens && hour < closes;
+  const at = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+  return { open, text: open ? `Open now, until ${at(closes)}` : `Closed now, opens ${hour < opens ? "today" : "tomorrow"} at ${at(opens)}` };
+}
+
+/**
+ * @param {string} place
+ * @param {{topic: string, name: string, date: string, note: string}} ask
+ */
+export const askMessage = (place, { topic, name, date, note }) =>
+  [
+    `Hello ${place}${name.trim() ? `, this is ${name.trim()}` : ""}.`,
+    `I need: ${topic.toLowerCase()}.`,
+    date ? `Wedding date: ${niceDate(date)}.` : "The date is not fixed yet.",
+    ...(note.trim() ? [note.trim()] : []),
+  ].join("\n");
+
+/**
+ * @param {string} place
+ * @param {string} day YYYY-MM-DD
+ * @param {string} slot
+ * @param {string} name
+ */
+export const visitMessage = (place, day, slot, name) =>
+  `Hello ${place}${name.trim() ? `, this is ${name.trim()}` : ""}. Can I visit on ${niceDate(day)} at ${slot}?`;

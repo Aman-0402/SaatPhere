@@ -1,7 +1,7 @@
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { DEVELOPER, FUNCTIONS, LEVELS, PALETTES, PLACE } from "./site";
 import { whatsappUrl } from "./logic.js";
-import { photo, useFx, Words } from "./fx";
+import { useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, useFlair } from "./flair";
@@ -9,9 +9,9 @@ import { Stage } from "./Stage";
 import { Planner } from "./Planner";
 import { Looks } from "./Looks";
 import { About } from "./About";
+import { Contact } from "./Contact";
 import { Budget, Calls, Week } from "./Home";
 
-const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about planning a wedding.`);
 const NAV = [["Home", ""], ["Plan", "plan/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "plan/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
@@ -22,15 +22,6 @@ export default function App() {
   useFx();
   useFlair();
 
-  const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
-    <section className="hero-photo flex min-h-[34svh] items-center bg-wine py-12 text-white [--shade:linear-gradient(90deg,var(--color-wine)_20%,color-mix(in_oklab,var(--color-wine)_65%,transparent)_70%,color-mix(in_oklab,var(--color-wine)_35%,transparent))]">
-      <img src={photo(image)} alt="" fetchPriority="high" />
-      <div className="wrap relative">
-        <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl"><Words text={title} /></h1>
-        <p className="mt-3 max-w-xl text-lg text-white/85">{text}</p>
-      </div>
-    </section>
-  );
   const band = <Band image="hero" title="Have a date in mind?"><a href={href("plan/")}>Plan your wedding</a></Band>;
 
   return (
@@ -52,10 +43,10 @@ export default function App() {
         {page === "home" && (
           <>
             <Stage>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-zari md:tracking-[0.25em]">{PLACE.tagline}</p>
-              <h1 className="mt-3 font-display text-[2.6rem] font-bold leading-[1.02] sm:text-6xl xl:text-7xl"><Words text="See your wedding" /> <em className="text-zari"><Words text="before it happens." from={3} /></em></h1>
-              <p className="mt-4 max-w-md text-lg text-white/85 max-md:hidden">Five days of functions, each one in 3D. Try your colours, get a rough budget and send the plan on WhatsApp.</p>
-              <div className="mt-6 flex flex-wrap gap-3 max-md:hidden">
+              <p className="hero-kicker">{PLACE.tagline}</p>
+              <h1 className="hero-title"><Words text="See your wedding" /> <em className="text-zari"><Words text="before it happens." from={3} /></em></h1>
+              <p className="hero-lead max-md:hidden">Five days of functions, each one in 3D. Try your colours, get a rough budget and send the plan on WhatsApp.</p>
+              <div className="hero-actions max-md:hidden">
                 <a className="btn border-zari bg-zari text-ink" href={href("plan/")}>Plan your wedding</a>
                 <a className="btn border-white/70 text-white" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Ask on WhatsApp</a>
               </div>
@@ -92,26 +83,7 @@ export default function App() {
 
         {page === "contact" && (
           <>
-            <Head title="Contact" text="Call, message or visit." image="s5" />
-            <section className="wrap grid gap-5 py-14 md:grid-cols-3">
-              <div data-reveal data-tilt className="visit-card">
-                <Clock aria-hidden />
-                <h2>Hours</h2>
-                <p>{PLACE.hoursText}</p>
-              </div>
-              <div data-reveal data-tilt className="visit-card">
-                <MapPin aria-hidden />
-                <h2>Office</h2>
-                <p>{PLACE.address}</p>
-                <a className="btn" href={directions} target="_blank" rel="noreferrer">Open in Google Maps</a>
-              </div>
-              <div data-reveal data-tilt className="visit-card">
-                <MessageCircle aria-hidden />
-                <h2>Ask us</h2>
-                <p>Dates, budgets, venues or a single function.</p>
-                <a className="btn btn-solid" href={hello} target="_blank" rel="noreferrer">WhatsApp</a>
-              </div>
-            </section>
+            <Contact />
             <Steps title="How it works" steps={STEPS} />
             {band}
           </>

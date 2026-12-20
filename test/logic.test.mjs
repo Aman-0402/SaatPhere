@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, checklist, daysBetween, estimate, looksMessage, planMessage, schedule, whatsappUrl } from "../src/logic.js";
+import { addDays, askMessage, openState, visitMessage, checklist, daysBetween, estimate, looksMessage, planMessage, schedule, whatsappUrl } from "../src/logic.js";
 
 const FUNCTIONS = [
   { id: "haldi", name: "Haldi", day: -1, base: 25000, perGuest: 200 },
@@ -46,4 +46,16 @@ test("the message carries the plan", () => {
 
 test("the shortlist message lists each look", () => {
   assert.match(looksMessage("SaatPhere", ["Haldi, Rose", "Phera, Mint"]), /wedding:\n- Haldi, Rose\n- Phera, Mint\nPlease/);
+});
+
+test("open and closed by the hour", () => {
+  assert.deepEqual(openState(10, 10, 20), { open: true, text: "Open now, until 8 pm" });
+  assert.equal(openState(9, 10, 20).text, "Closed now, opens today at 10 am");
+  assert.equal(openState(20, 10, 20).text, "Closed now, opens tomorrow at 10 am");
+});
+
+test("contact messages leave out what is empty", () => {
+  assert.equal(askMessage("SaatPhere", { topic: "Venue help", name: " ", date: "", note: "" }), "Hello SaatPhere.\nI need: venue help.\nThe date is not fixed yet.");
+  assert.match(askMessage("SaatPhere", { topic: "Full wedding", name: "Ria", date: "2027-02-14", note: "200 guests" }), /this is Ria\.[\s\S]*14 Feb[\s\S]*200 guests$/);
+  assert.match(visitMessage("SaatPhere", "2027-02-14", "4 pm", ""), /^Hello SaatPhere\. Can I visit on .*14 Feb.* at 4 pm\?$/);
 });

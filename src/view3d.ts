@@ -43,7 +43,7 @@ function frameHero(studio: ReturnType<typeof makeStudio>, width: number, height:
   const distance = Math.max(13.8, (24 * height) / width) * far;
   camera.position.set(Math.sin(turn) * distance, distance * 0.34, Math.cos(turn) * distance);
   camera.lookAt(0, 1.6, 0);
-  camera.setViewOffset(width, height, -0.17 * width, 0.085 * height, width, height);
+  camera.setViewOffset(width, height, -0.185 * width, 0.085 * height, width, height);
 }
 
 export function startView(host: HTMLElement, fn: FunctionId, palette: PaletteId, touched: () => void) {

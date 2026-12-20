@@ -8,6 +8,9 @@ export const PLACE = {
   address: "Sector 4, Bokaro Steel City, Jharkhand 827004",
   mapQuery: "Sector 4, Bokaro Steel City",
   hoursText: "Every day, 10 am to 8 pm",
+  // Opening and closing hour, 24-hour clock, Indian time.
+  opens: 10,
+  closes: 20,
 };
 
 export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };
