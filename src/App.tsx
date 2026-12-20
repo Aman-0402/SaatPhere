@@ -61,20 +61,15 @@ export default function App() {
       <main>
         {page === "home" && (
           <>
-            <section className="stage-hero text-white">
-              <div className="wrap grid items-center gap-5 py-6 md:py-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.2em] text-zari md:text-base md:tracking-[0.25em]">{PLACE.tagline}</p>
-                  <h1 className="mt-3 font-display text-[2.6rem] font-bold leading-[1.05] sm:text-6xl xl:text-8xl"><Words text="See your wedding" /> <em className="text-zari"><Words text="before it happens." from={3} /></em></h1>
-                  <p className="mt-5 max-w-lg text-lg text-white/85 max-md:hidden">Turn each function in 3D, try your colours, get a rough budget and dates, and send it on WhatsApp.</p>
-                  <div className="mt-8 flex flex-wrap gap-3 max-md:hidden">
-                    <a className="btn border-zari bg-zari text-ink" href={href("plan/")}>Plan your wedding</a>
-                    <a className="btn border-white/70 text-white" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Ask on WhatsApp</a>
-                  </div>
-                </div>
-                <Stage />
+            <Stage>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-zari md:tracking-[0.25em]">{PLACE.tagline}</p>
+              <h1 className="mt-3 font-display text-[2.6rem] font-bold leading-[1.02] sm:text-6xl xl:text-7xl"><Words text="See your wedding" /> <em className="text-zari"><Words text="before it happens." from={3} /></em></h1>
+              <p className="mt-4 max-w-md text-lg text-white/85 max-md:hidden">Five days of functions, each one in 3D. Try your colours, get a rough budget and send the plan on WhatsApp.</p>
+              <div className="mt-6 flex flex-wrap gap-3 max-md:hidden">
+                <a className="btn border-zari bg-zari text-ink" href={href("plan/")}>Plan your wedding</a>
+                <a className="btn border-white/70 text-white" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Ask on WhatsApp</a>
               </div>
-            </section>
+            </Stage>
 
             <div className="py-4"><PhotoStrip names={PICTURES} /></div>
 

@@ -23,6 +23,7 @@ Sample wedding planner website, one of the portfolio demos. React 19, TypeScript
 | `src/site.ts` | Name, phone, functions, prices, colour themes, checklist |
 | `src/App.tsx` | Header, the five pages, footer, phone bottom bar |
 | `src/Stage.tsx`, `src/view3d.ts` | Home stage: choose function and colours, drag to turn |
+| `src/scenery.ts` | Stars, lanterns, fairy lights and diyas round the hero stage |
 | `src/scenes.ts`, `src/kit.ts` | The five 3D scenes and their building blocks |
 | `src/Planner.tsx`, `src/logic.js` | Estimate, day plan, checklist, WhatsApp message (tested) |
 | `src/Loader.tsx`, `src/loader3d.ts` | Garland intro, once per visit; `?intro` replays it |
@@ -32,6 +33,7 @@ Phones get rendered pictures and load three.js only on "Open in 3D". The intro o
 
 ## Progress
 
+- Hero: full-screen 3D night scene, a tour through the five days (pause button; off with reduced motion), camera fly-in, timeline dock.
 - First version: five functions in 3D, four colour themes, planner, garland intro, five pages.
 
 ## Still to do
