@@ -1,13 +1,14 @@
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { DEVELOPER, FUNCTIONS, LEVELS, PALETTES, PLACE } from "./site";
 import { whatsappUrl } from "./logic.js";
-import { photo, Pic, useFx, Words } from "./fx";
+import { photo, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
 import { href, page } from "./nav";
-import { Marquee, Stats, useFlair } from "./flair";
+import { Marquee, useFlair } from "./flair";
 import { Stage } from "./Stage";
 import { Planner } from "./Planner";
 import { Looks } from "./Looks";
+import { About } from "./About";
 import { Budget, Calls, Week } from "./Home";
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
@@ -15,12 +16,6 @@ const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question a
 const NAV = [["Home", ""], ["Plan", "plan/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "plan/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
 const PICTURES = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"];
-const STATS = [
-  { label: "Functions we plan", to: FUNCTIONS.length },
-  { label: "Colour themes", to: PALETTES.length },
-  { label: "Budget styles", to: LEVELS.length },
-  { label: "Team to call", to: 1 },
-];
 const WORDS = ["Baraat", "Haldi", "Mehendi", "Sangeet", "Varmala", "Phere", "Vidaai"];
 const STEPS: [string, string][] = [["Plan it here", "Pick functions, guests and style. See the rough cost and your dates."], ["Send on WhatsApp", "The whole plan reaches the planner in one message."], ["Meet and confirm", "Visit, see samples and fix the price in writing."]];
 export default function App() {
@@ -83,19 +78,7 @@ export default function App() {
 
         {page === "about" && (
           <>
-            <Head title="About us" text="One team that keeps every function on time." image="s6" />
-            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
-              <div data-reveal="left">
-                <h2 className="title">Your family enjoys, we run the day</h2>
-                <p className="mt-4 text-lg text-muted">SaatPhere plans weddings from the first budget talk to the vidaai. One coordinator stays with your family, holds every vendor's time and keeps the day plan, so nobody has to leave a ritual to chase the caterer.</p>
-                <p className="mt-4 text-lg text-muted">Saat phere are the seven steps a couple takes round the fire. We plan the steps that lead there.</p>
-                <a className="btn btn-solid mt-6" href={href("plan/")}>Plan your wedding</a>
-              </div>
-              <div data-reveal="right"><Pic name="s7" alt="3D preview of a reception stage with a flower arch" className="zoom aspect-[4/3] rounded-xl" /></div>
-            </section>
-            <Stats items={STATS} />
-            <Marquee words={WORDS} />
-            <Faq items={[["How early should we book?", "Six months or more for a winter date. The planner page shows your dates."], ["Can we book only one function?", "Yes. Pick just that function in the planner."], ["Do you work with our own caterer or pandit?", "Yes. We coordinate with anyone you have already chosen."], ["Is the website price final?", "No. It is a rough guide from sample prices. The final price is fixed in writing after a visit."], ["Do we pay online?", "No. Payment is arranged directly with the planner."]]} />
+            <About faq={<Faq items={[["How early should we book?", "Six months or more for a winter date. The planner page shows your dates."], ["Can we book only one function?", "Yes. Pick just that function in the planner."], ["Do you work with our own caterer or pandit?", "Yes. We coordinate with anyone you have already chosen."], ["Is the website price final?", "No. It is a rough guide from sample prices. The final price is fixed in writing after a visit."], ["Do we pay online?", "No. Payment is arranged directly with the planner."]]} />} />
             {band}
           </>
         )}

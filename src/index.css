@@ -296,6 +296,46 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer figcaption b { display: block; font-family: var(--font-display); font-size: 1.6rem; }
 .viewer figcaption span { color: rgb(255 255 255 / 0.7); }
 
+/* About. */
+.about-hero { background: radial-gradient(55% 80% at 75% 45%, oklch(45% 0.13 20), transparent 70%), radial-gradient(50% 60% at 8% 8%, oklch(34% 0.12 320 / 0.7), transparent 70%), oklch(19% 0.07 340); color: white; }
+.about-picture { display: block; width: 100%; height: auto; border-radius: 14rem 14rem 1.25rem 1.25rem; border: 1px solid color-mix(in oklab, var(--color-zari) 60%, transparent); box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.45); }
+.about-hero :focus-visible, .rounds :focus-visible, .sheet :focus-visible { outline-color: white; }
+
+/* overflow clip, not hidden, so the ring can stay on screen. */
+.rounds { overflow: clip; background: radial-gradient(50% 30% at 20% 45%, oklch(40% 0.12 40), transparent 70%), oklch(16% 0.05 340); color: white; }
+.phere-holder { min-width: 0; }
+.phere { position: relative; width: min(100%, 30rem, 62svh); aspect-ratio: 1; margin-inline: auto; }
+.phere svg { display: block; width: 100%; height: 100%; }
+.ring-track, .ring-walked { fill: none; stroke-width: 6; }
+.ring-track { stroke: rgb(255 255 255 / 0.14); }
+.ring-walked { stroke: var(--color-zari); stroke-dasharray: 7; stroke-linecap: round; rotate: -90deg; transform-origin: center; transition: stroke-dashoffset 0.7s ease; }
+.couple { transform-origin: 200px 200px; transition: rotate 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+.fire path { transform-origin: 0 45px; animation: flicker 0.9s ease-in-out infinite alternate; }
+.fire path:nth-child(2) { animation-duration: 0.7s; }
+.fire path:nth-child(3) { animation-duration: 0.5s; }
+@keyframes flicker { to { transform: scale(0.94, 1.09); } }
+.ring-step { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; border-radius: 99px; border: 2px solid rgb(255 255 255 / 0.35); background: oklch(22% 0.07 340); font-weight: 800; transition: background-color 0.3s, scale 0.3s; }
+.ring-step[data-done] { border-color: var(--color-zari); color: var(--color-zari); }
+.ring-step[aria-current] { background: var(--color-zari); color: var(--color-ink); scale: 1.2; }
+.round-cards { display: grid; min-width: 0; gap: 1rem; }
+.round-cards li { border: 1px solid rgb(255 255 255 / 0.14); border-left: 4px solid rgb(255 255 255 / 0.25); border-radius: 1rem; padding: 1.25rem; transition: border-color 0.3s, background-color 0.3s; }
+.round-cards li[data-on] { border-color: color-mix(in oklab, var(--color-zari) 55%, transparent); border-left-color: var(--color-zari); background: rgb(255 255 255 / 0.07); }
+.round-cards h3 { margin-block: 0.25rem; font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+.round-cards li > p:last-child { font-size: 1.05rem; color: rgb(255 255 255 / 0.82); }
+@media (min-width: 1024px) {
+  .phere { position: sticky; top: max(6rem, calc(50svh - 15rem)); }
+  .round-cards { gap: 1.5rem; padding-block: 3rem; }
+  .round-cards li { min-height: 14rem; align-content: center; display: grid; padding: 1.75rem 2rem; }
+}
+
+.sheet { display: grid; gap: 1rem; margin-top: 2rem; border-radius: 1.5rem; color: white; padding: clamp(1.25rem, 4vw, 3rem); background-image: linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.35)); transition: background-color 0.6s ease; }
+.sheet-time { font-family: var(--font-display); font-size: clamp(3.5rem, 11vw, 7rem); font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
+.sheet input { appearance: none; width: 100%; height: 2.75rem; background: transparent; cursor: pointer; }
+.sheet input::-webkit-slider-runnable-track { height: 0.4rem; border-radius: 99px; background: rgb(255 255 255 / 0.3); }
+.sheet input::-moz-range-track { height: 0.4rem; border-radius: 99px; background: rgb(255 255 255 / 0.3); }
+.sheet input::-webkit-slider-thumb { appearance: none; width: 1.8rem; height: 1.8rem; margin-top: -0.7rem; border: 3px solid white; border-radius: 99px; background: var(--color-zari); }
+.sheet input::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 3px solid white; border-radius: 99px; background: var(--color-zari); }
+
 .visit-card { display: grid; justify-items: start; align-content: start; gap: 0.75rem; border: 1px solid var(--color-line); border-top: 3px solid var(--color-wine); border-radius: 0.75rem; background: white; padding: 1.5rem; }
 .visit-card > svg { color: var(--color-wine); width: 2rem; height: 2rem; }
 .visit-card h2, .visit-card h3 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; }
