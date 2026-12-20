@@ -1,0 +1,11 @@
+# SaatPhere
+
+A sample website for a wedding planner. The business, its prices and its address are made up.
+
+**Live:** https://aman-0402.github.io/SaatPhere/
+
+- **Home:** mehendi, haldi, sangeet, phera and reception in 3D, in four colour themes
+- **Plan:** pick functions, guests and style to get a rough budget, a day-by-day plan and dates for each job, then send it on WhatsApp
+- **About, Gallery, Contact**
+
+Nothing is paid or stored on the site. Built with React, TypeScript, Vite, Tailwind CSS and three.js.

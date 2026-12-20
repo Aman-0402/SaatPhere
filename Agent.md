@@ -1,0 +1,39 @@
+# Agent.md: SaatPhere
+
+Sample wedding planner website, one of the portfolio demos. React 19, TypeScript, Vite 8, Tailwind 4, three.js, Lenis.
+
+## Rules
+
+- **Commit and push to `origin/main` after every change**, without waiting to be asked.
+- **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
+- Add an entry to "Progress" below with every change, and keep "Still to do" current.
+- Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
+- This repository is public: no lead data, no secrets.
+- Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
+- Content width is at most 1550px (`wrap` in `src/index.css`).
+
+## Commands
+
+`npm run dev` (:5191) · `npm test` · `npm run check` · `npm run build`
+
+## Map
+
+| File | What |
+|---|---|
+| `src/site.ts` | Name, phone, functions, prices, colour themes, checklist |
+| `src/App.tsx` | Header, the five pages, footer, phone bottom bar |
+| `src/Stage.tsx`, `src/view3d.ts` | Home stage: choose function and colours, drag to turn |
+| `src/scenes.ts`, `src/kit.ts` | The five 3D scenes and their building blocks |
+| `src/Planner.tsx`, `src/logic.js` | Estimate, day plan, checklist, WhatsApp message (tested) |
+| `src/Loader.tsx`, `src/loader3d.ts` | Garland intro, once per visit; `?intro` replays it |
+| `src/stills.ts` | Dev only: renders the pictures (see `PHOTOS.md`) |
+
+Phones get rendered pictures and load three.js only on "Open in 3D". The intro on phones is a flat SVG.
+
+## Progress
+
+- First version: five functions in 3D, four colour themes, planner, garland intro, five pages.
+
+## Still to do
+
+- A real planner's name, phone, address, prices and photos of their own events before use.

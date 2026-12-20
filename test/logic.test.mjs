@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { addDays, checklist, daysBetween, estimate, planMessage, schedule, whatsappUrl } from "../src/logic.js";
+
+const FUNCTIONS = [
+  { id: "haldi", name: "Haldi", day: -1, base: 25000, perGuest: 200 },
+  { id: "phera", name: "Phera", day: 0, base: 90000, perGuest: 650 },
+];
+
+test("dates move across months and years", () => {
+  assert.equal(addDays("2027-03-01", -1), "2027-02-28");
+  assert.equal(addDays("2026-12-31", 1), "2027-01-01");
+  assert.equal(daysBetween("2026-12-20", "2027-01-19"), 30);
+});
+
+test("the estimate adds only the chosen functions", () => {
+  const { lines, total } = estimate(FUNCTIONS, ["haldi"], 100, 1);
+  assert.deepEqual(lines.map((l) => [l.id, l.cost]), [["haldi", 45000]]);
+  assert.equal(total, 45000);
+  assert.equal(estimate(FUNCTIONS, ["haldi", "phera"], 100, 1.6).total, 72000 + 248000);
+  assert.equal(estimate(FUNCTIONS, [], 100, 1).total, 0);
+});
+
+test("the schedule dates each function from the wedding day", () => {
+  assert.deepEqual(schedule(FUNCTIONS, ["phera", "haldi"], "2027-02-14").map((f) => f.date), ["2027-02-13", "2027-02-14"]);
+  assert.equal(schedule(FUNCTIONS, ["haldi"], "")[0].date, "");
+});
+
+test("jobs whose date has passed are due today", () => {
+  const list = checklist([{ days: 180, task: "Venue" }, { days: 7, task: "Confirm" }], "2026-12-20", "2027-02-14");
+  assert.deepEqual(list, [
+    { task: "Venue", by: "2026-12-20", due: true },
+    { task: "Confirm", by: "2027-02-07", due: false },
+  ]);
+});
+
+test("the message carries the plan", () => {
+  const text = planMessage("SaatPhere", { name: " Ria ", date: "", guests: 200, level: "Classic", palette: "Rose", lines: [{ name: "Haldi", cost: 65000 }], total: 65000 });
+  assert.match(text, /Name: Ria\n/);
+  assert.match(text, /Not fixed yet/);
+  assert.match(text, /Website estimate: Rs 65,000/);
+  assert.match(whatsappUrl("9852104967", text), /^https:\/\/wa\.me\/919852104967\?text=Wedding%20enquiry/);
+});

@@ -1,0 +1,68 @@
+export const whatsappUrl = (phone, text) =>
+  `https://wa.me/${phone ? `91${phone}` : ""}?text=${encodeURIComponent(text)}`;
+
+export const rupees = (n) => `Rs ${n.toLocaleString("en-IN")}`;
+
+const DAY = 86400000;
+const utc = (iso) => Date.parse(`${iso}T00:00:00Z`);
+
+/** "2027-02-14" plus -1 is "2027-02-13". */
+export const addDays = (iso, by) => new Date(utc(iso) + by * DAY).toISOString().slice(0, 10);
+
+/** Whole days from `today` to `date`, both as YYYY-MM-DD. */
+export const daysBetween = (today, date) => Math.round((utc(date) - utc(today)) / DAY);
+
+export const niceDate = (iso) =>
+  new Date(utc(iso)).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/**
+ * Each chosen function's cost, rounded to the nearest thousand, and the total.
+ * @param {ReadonlyArray<{id: string, name: string, base: number, perGuest: number}>} functions
+ * @param {readonly string[]} chosen
+ * @param {number} guests
+ * @param {number} factor
+ */
+export function estimate(functions, chosen, guests, factor) {
+  const lines = functions
+    .filter((f) => chosen.includes(f.id))
+    .map((f) => ({ id: f.id, name: f.name, cost: Math.round(((f.base + f.perGuest * guests) * factor) / 1000) * 1000 }));
+  return { lines, total: lines.reduce((t, l) => t + l.cost, 0) };
+}
+
+/**
+ * The chosen functions in the order they happen, with dates if the wedding date is known.
+ * @template {{id: string, day: number}} F
+ * @param {ReadonlyArray<F>} functions
+ * @param {readonly string[]} chosen
+ * @param {string} date
+ */
+export const schedule = (functions, chosen, date) =>
+  functions.filter((f) => chosen.includes(f.id)).map((f) => ({ ...f, date: date ? addDays(date, f.day) : "" }));
+
+/**
+ * Every job with its due date. "due" jobs should be done now: their date has passed.
+ * A job due before today keeps today as its date.
+ * @param {ReadonlyArray<{days: number, task: string}>} jobs
+ * @param {string} today
+ * @param {string} date
+ */
+export const checklist = (jobs, today, date) =>
+  jobs.map((j) => {
+    const by = addDays(date, -j.days);
+    const due = daysBetween(today, by) <= 0;
+    return { task: j.task, by: due ? today : by, due };
+  });
+
+export function planMessage(place, plan) {
+  const { date, guests, level, palette, lines, total, name } = plan;
+  return [
+    `Wedding enquiry for ${place}`,
+    `Name: ${name.trim()}`,
+    `Wedding date: ${date ? niceDate(date) : "Not fixed yet"}`,
+    `Guests: ${guests}`,
+    `Style: ${level}, ${palette} colours`,
+    ...lines.map((l) => `- ${l.name}: about ${rupees(l.cost)}`),
+    `Website estimate: ${rupees(total)}`,
+    "Please tell me if you are free on these dates.",
+  ].join("\n");
+}

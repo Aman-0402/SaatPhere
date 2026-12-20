@@ -1,0 +1,52 @@
+// Everything to change before showing this demo to a wedding planner.
+export const PLACE = {
+  name: "SaatPhere",
+  tagline: "Wedding planners in Bokaro Steel City",
+  // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
+  // The developer's own number while this is a demo. A real business puts its number here.
+  phone: "9852104967",
+  address: "Sector 4, Bokaro Steel City, Jharkhand 827004",
+  mapQuery: "Sector 4, Bokaro Steel City",
+  hoursText: "Every day, 10 am to 8 pm",
+};
+
+export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };
+
+// Sample prices in rupees. `base` covers decor, staff and coordination; `perGuest` covers food.
+// `day` counts from the wedding day: -1 is the day before.
+export const FUNCTIONS = [
+  { id: "mehendi", name: "Mehendi", day: -2, time: "3 pm to 7 pm", base: 35000, perGuest: 250, about: "Low seating, cushions, umbrellas and artists for the hands." },
+  { id: "haldi", name: "Haldi", day: -1, time: "10 am to 1 pm", base: 25000, perGuest: 200, about: "Marigold walls, brass pots and an easy-to-clean floor." },
+  { id: "sangeet", name: "Sangeet", day: -1, time: "7 pm to 11 pm", base: 75000, perGuest: 550, about: "Dance floor, lights, sound, DJ and the family performances." },
+  { id: "phera", name: "Phera", day: 0, time: "At the muhurat", base: 90000, perGuest: 650, about: "Mandap, havan, pandit coordination and the baraat welcome." },
+  { id: "reception", name: "Reception", day: 1, time: "7 pm onwards", base: 80000, perGuest: 700, about: "Stage for the couple, dining tables and photo corners." },
+] as const;
+
+export const LEVELS = [
+  { id: "simple", name: "Simple", factor: 0.75, about: "Clean decor and the essentials, done properly." },
+  { id: "classic", name: "Classic", factor: 1, about: "Fuller flowers, themed stages and a bigger menu." },
+  { id: "grand", name: "Grand", factor: 1.6, about: "Heavy florals, custom sets and live counters." },
+] as const;
+
+/** Colour themes. `main` and `second` are the flowers, `drape` the cloth, `metal` the frames. */
+export const PALETTES = [
+  { id: "marigold", name: "Marigold", main: "#f59a0b", second: "#ffd23f", drape: "#b3123f", metal: "#e7b45a" },
+  { id: "rose", name: "Rose", main: "#e0527c", second: "#ffd6e0", drape: "#f2b8c6", metal: "#d9b38c" },
+  { id: "royal", name: "Royal", main: "#c4122f", second: "#fff3d6", drape: "#5b1030", metal: "#d6a532" },
+  { id: "mint", name: "Mint", main: "#fff5ea", second: "#7fc8a9", drape: "#2f7d68", metal: "#cfae70" },
+] as const;
+
+/** Jobs before the wedding, by how many days are left. */
+export const CHECKLIST = [
+  { days: 180, task: "Fix the budget and book the venue" },
+  { days: 150, task: "Book photographer, caterer and band" },
+  { days: 90, task: "Choose colours, decor and invitation card" },
+  { days: 60, task: "Send invitations and book guest rooms" },
+  { days: 30, task: "Finalise the menu and the performances" },
+  { days: 7, task: "Confirm guest count and every vendor time" },
+  { days: 1, task: "Hand the day plan to one family member" },
+] as const;
+
+export type FunctionId = (typeof FUNCTIONS)[number]["id"];
+export type PaletteId = (typeof PALETTES)[number]["id"];
+export type LevelId = (typeof LEVELS)[number]["id"];
