@@ -52,12 +52,14 @@ export default function App() {
               </div>
             </Stage>
 
-            <Week />
-            <Budget />
-            <Calls />
-            <Marquee words={WORDS} />
-            <Steps title="How it works" steps={STEPS} />
-            {band}
+            <div className="below">
+              <Week />
+              <Budget />
+              <Calls />
+              <Marquee words={WORDS} />
+              <Steps title="How it works" steps={STEPS} />
+              {band}
+            </div>
           </>
         )}
 

@@ -436,3 +436,6 @@ nav[aria-label="Quick actions"] > a[href^="tel:"] { flex: 0 0 3.25rem; gap: 0; f
   .hero-actions .btn { min-height: 3rem; }
 }
 @media (min-width: 640px) { .hero-title em { display: block; } }
+
+/* Home: skip layout and paint for sections that are not on screen yet, so a phone loads sooner. */
+.below > section:nth-of-type(-n+3) { content-visibility: auto; contain-intrinsic-size: auto 900px; }

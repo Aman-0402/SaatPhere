@@ -37,6 +37,7 @@ Phones get rendered pictures and load three.js only on "Open in 3D". The intro o
 
 ## Progress
 
+- 2026-12-20: faster first load on phones: the week, budget and calls sections use `content-visibility: auto`. For a full-page screenshot, force `.below > section { content-visibility: visible }` first or they come out blank.
 - 2026-12-20: home "Who makes all the calls?" rebuilt: ringing phone with each vendor's question beside twelve vendor tiles; switching to SaatPhere leaves one coordinator message.
 - Contact rebuilt: message with WhatsApp preview, visit day and time, open-now status.
 - Larger hero text on Home.
