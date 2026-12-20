@@ -1,6 +1,6 @@
 // The home page below the hero: the wedding week, a quick budget, and who makes the phone calls.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Armchair, ArrowRight, Brush, Building2, Camera, Car, Check, Drum, Flame, Flower2, Hand, Music, Tent, UtensilsCrossed } from "lucide-react";
 import { photo } from "./fx";
 import { estimate, rupees } from "./logic.js";
 import { href } from "./nav";
@@ -103,51 +103,59 @@ export function Budget() {
   );
 }
 
-const VENDORS = ["Venue", "Caterer", "Florist", "Decorator", "Pandit", "Photographer", "Band", "DJ", "Mehendi artist", "Makeup artist", "Tent house", "Guest cars"];
-const YOU = { alone: [50, 50], planned: [9, 50] } as const;
-const DESK = [40, 50] as const;
-const spotFor = (i: number, planned: boolean) => {
-  if (planned) return [i < 6 ? 68 : 89, 8 + (i % 6) * 16.8];
-  const a = (i / VENDORS.length) * Math.PI * 2 - Math.PI / 2;
-  return [50 + Math.cos(a) * 38, 50 + Math.sin(a) * 43];
-};
-const at = ([x, y]: readonly number[]) => ({ "--x": `${x}%`, "--y": `${y}%` }) as CSSProperties;
+const VENDORS = [
+  { name: "Venue", icon: Building2, ask: "Gate timing for the tent people?" },
+  { name: "Caterer", icon: UtensilsCrossed, ask: "Final plate count, today please." },
+  { name: "Florist", icon: Flower2, ask: "Marigold or roses on the gate?" },
+  { name: "Decorator", icon: Armchair, ask: "Where does the stage go?" },
+  { name: "Pandit", icon: Flame, ask: "Is the havan list ready?" },
+  { name: "Photographer", icon: Camera, ask: "When do the family photos start?" },
+  { name: "Band", icon: Drum, ask: "Where does the baraat begin?" },
+  { name: "DJ", icon: Music, ask: "Send the sangeet song list." },
+  { name: "Mehendi artist", icon: Hand, ask: "How many guests want mehendi?" },
+  { name: "Makeup artist", icon: Brush, ask: "Which room for the bride?" },
+  { name: "Tent house", icon: Tent, ask: "Extra chairs or not?" },
+  { name: "Guest cars", icon: Car, ask: "Station pick-up at what time?" },
+];
 
-/** Twelve phone calls, or one. */
+/** Twelve phone calls, or one message. */
 export function Calls() {
   const [planned, setPlanned] = useState(false);
-  const root = useRef<HTMLElement>(null);
+  const [rung, setRung] = useState(0);
+  const [seen, setSeen] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
 
-  // Shows the tangle first, then sorts it out on its own.
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer = 0;
-    const watch = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      watch.disconnect();
-      timer = window.setTimeout(() => touched.current || setPlanned(true), 2200);
-    }, { threshold: 0.6 });
-    watch.observe(root.current!.querySelector(".calls-map")!);
-    return () => {
-      watch.disconnect();
-      clearTimeout(timer);
-    };
+    const watch = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.35 });
+    watch.observe(stage.current!);
+    return () => watch.disconnect();
   }, []);
+
+  // The calls arrive one by one; once all are in, SaatPhere takes over unless the visitor has chosen.
+  useEffect(() => {
+    if (!seen || planned) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setRung(VENDORS.length);
+    const timer = window.setTimeout(() => {
+      if (rung < VENDORS.length) setRung(rung + 1);
+      else if (!touched.current) setPlanned(true);
+    }, rung < VENDORS.length ? 380 : 2600);
+    return () => clearTimeout(timer);
+  }, [seen, planned, rung]);
 
   const pick = (value: boolean) => {
     touched.current = true;
+    if (!value) setRung(0);
     setPlanned(value);
   };
-  const from = planned ? DESK : YOU.alone;
 
   return (
-    <section ref={root} className="wrap py-14 md:py-20">
+    <section className="wrap py-14 md:py-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="title" data-reveal>Who makes all the calls?</h2>
           <p className="mt-3 max-w-xl text-lg text-muted" aria-live="polite">
-            {planned ? "You call one coordinator. We call everyone else and hold them to the time." : `On your own: ${VENDORS.length} people to chase, in the week you want to enjoy.`}
+            {planned ? "You get one message. We call everyone else and hold them to the time." : `On your own: ${VENDORS.length} people to chase, in the week you want to enjoy.`}
           </p>
         </div>
         <div className="switch" role="group" aria-label="Compare">
@@ -155,18 +163,42 @@ export function Calls() {
           <button type="button" aria-pressed={planned} onClick={() => pick(true)}>With SaatPhere</button>
         </div>
       </div>
-      <div className="calls-map" data-planned={planned || undefined}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          {VENDORS.map((v, i) => {
-            const [x, y] = spotFor(i, planned);
-            return <line key={v} x1={from[0]} y1={from[1]} x2={x} y2={y} />;
-          })}
-          {planned && <line className="one" x1={YOU.planned[0]} y1={YOU.planned[1]} x2={DESK[0]} y2={DESK[1]} />}
-        </svg>
-        <span className="node you" style={at(planned ? YOU.planned : YOU.alone)}>You</span>
-        {planned && <span className="node desk" style={at(DESK)}>Your coordinator</span>}
-        <ul>
-          {VENDORS.map((v, i) => <li key={v} className="node" style={at(spotFor(i, planned))}>{v}</li>)}
+
+      <div ref={stage} className="calls" data-planned={planned || undefined}>
+        <div className="handset">
+          <div className="handset-screen">
+            {planned ? (
+              <div className="chat">
+                <p className="chat-from"><span aria-hidden>SP</span><b>Your coordinator</b></p>
+                <p className="chat-bubble">All {VENDORS.length} are confirmed for tomorrow.</p>
+                <p className="chat-bubble">Baraat at 7:30, dinner at 9. Nothing for you to do.</p>
+                <p className="chat-bubble">Go and enjoy your mehendi.</p>
+              </div>
+            ) : (
+              <>
+                <p className="handset-count"><b>{rung}</b> missed call{rung === 1 ? "" : "s"}</p>
+                <ol className="ringing">
+                  {VENDORS.slice(0, rung).reverse().map(({ name, icon: Icon, ask }) => (
+                    <li key={name}>
+                      <span aria-hidden><Icon size={18} /></span>
+                      <p><b>{name}</b>{ask}</p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+        </div>
+
+        <ul className="vendors" aria-label={planned ? "Handled by your coordinator" : "People you have to call"}>
+          {VENDORS.map(({ name, icon: Icon }, i) => (
+            <li key={name} data-on={planned || i < rung || undefined} style={{ "--i": i } as CSSProperties}>
+              <Icon size={28} aria-hidden />
+              <b>{name}</b>
+              <small>{planned ? "Confirmed" : i < rung ? "Calling you" : "Waiting"}</small>
+              {planned && <span aria-hidden><Check size={14} strokeWidth={3} /></span>}
+            </li>
+          ))}
         </ul>
       </div>
     </section>

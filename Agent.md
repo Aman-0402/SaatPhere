@@ -22,7 +22,7 @@ Sample wedding planner website, one of the portfolio demos. React 19, TypeScript
 |---|---|
 | `src/site.ts` | Name, phone, functions, prices, colour themes, checklist |
 | `src/App.tsx` | Header, the five pages, footer, phone bottom bar |
-| `src/Home.tsx` | Home below the hero: stacking week cards, quick budget, calls diagram |
+| `src/Home.tsx` | Home below the hero: stacking week cards, quick budget, ringing-phone "who calls" section |
 | `src/Looks.tsx` | Gallery: colour compare slider, filters, large viewer, shortlist sent on WhatsApp |
 | `src/About.tsx` | About: seven-step ring, wedding-day run sheet, written promises |
 | `src/Contact.tsx` | Contact: message builder with preview, visit request, open-now status (tested in `logic.js`) |
@@ -37,6 +37,7 @@ Phones get rendered pictures and load three.js only on "Open in 3D". The intro o
 
 ## Progress
 
+- 2026-12-20: home "Who makes all the calls?" rebuilt: ringing phone with each vendor's question beside twelve vendor tiles; switching to SaatPhere leaves one coordinator message.
 - Contact rebuilt: message with WhatsApp preview, visit day and time, open-now status.
 - Larger hero text on Home.
 - About rebuilt: the seven phere as seven planning steps on a ring, a run sheet to drag through, four written promises.
