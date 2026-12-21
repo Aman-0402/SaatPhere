@@ -4,6 +4,7 @@ import { whatsappUrl } from "./logic.js";
 import { useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
 import { href, page } from "./nav";
+import { PhoneMenu } from "./PhoneMenu";
 import { Marquee, useFlair } from "./flair";
 import { Stage } from "./Stage";
 import { Planner } from "./Planner";
@@ -32,11 +33,11 @@ export default function App() {
           <nav aria-label="Pages" className="hidden gap-6 font-bold md:flex">
             {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
           </nav>
-          <a className="btn" href={href("plan/")}>Plan now</a>
+          <div className="flex items-center gap-2 max-md:ml-auto">
+            <a className="btn max-[359px]:hidden" href={href("plan/")}>Plan now</a>
+            <PhoneMenu />
+          </div>
         </div>
-        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
-          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
-        </nav>
       </header>
 
       <main>
