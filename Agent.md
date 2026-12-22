@@ -37,6 +37,7 @@ Phones get rendered pictures and load three.js only on "Open in 3D". The intro o
 
 ## Progress
 
+- 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: Retina and other high-density screens: the 3D canvases were drawn too big (zoomed and pushed to the bottom right, loading screen included). They now fit their boxes.
 - 2026-12-21: Phone header. The row of page links that slid off the screen is gone. Below 768px one menu button opens a panel with every page, the opening hours, Call and WhatsApp (`src/PhoneMenu.tsx`, `src/menu.css`; page names, icons and hints are listed in `PhoneMenu.tsx`).
 - 2026-12-20: faster first load on phones: the week, budget and calls sections use `content-visibility: auto`. For a full-page screenshot, force `.below > section { content-visibility: visible }` first or they come out blank.
