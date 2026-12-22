@@ -12,6 +12,7 @@ import { Looks } from "./Looks";
 import { About } from "./About";
 import { Contact } from "./Contact";
 import { Budget, Calls, Week } from "./Home";
+import { Facts, Moments } from "./real";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about planning a wedding.`);
 const NAV = [["Home", ""], ["Plan", "plan/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
@@ -53,8 +54,11 @@ export default function App() {
               </div>
             </Stage>
 
+            <Facts />
+
             <div className="below">
               <Week />
+              <Moments title="A wedding week, on the ground" lead="The decor you try in 3D, as it looks with people in it." count={5} />
               <Budget />
               <Calls />
               <Marquee words={WORDS} />
@@ -80,6 +84,7 @@ export default function App() {
         {page === "gallery" && (
           <>
             <Looks />
+            <Moments title="From real celebrations" lead="Colours, crowds and small details that a plan should leave room for." />
             {band}
           </>
         )}

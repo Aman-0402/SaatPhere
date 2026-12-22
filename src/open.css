@@ -1,0 +1,30 @@
+/* The opening (src/Loader.tsx), about 4.8 s: garland 0.2-1.2 s, curtains part 1.2-2.4, lamps lit 1.6-3.2, name 3.2, then it fades at 4.4. */
+.intro-screen { background: radial-gradient(90% 70% at 50% 40%, oklch(34% 0.11 10), oklch(13% 0.04 340) 75%); animation: op-out 0.45s ease 4.4s forwards; display: grid; grid-template-rows: 1fr auto auto auto; justify-items: center; padding: 2.5rem 1rem 1.25rem; }
+.op-stage { position: relative; align-self: center; width: min(68vw, 24rem, calc(50svh * 0.75)); aspect-ratio: 3 / 4; margin-bottom: 0.5rem; animation: op-fade 0.4s ease both; }
+.op-arch { position: absolute; inset: 0; overflow: hidden; border-radius: 50% 50% 0.5rem 0.5rem / 37.5% 37.5% 0.5rem 0.5rem; background: oklch(18% 0.06 340); box-shadow: 0 0 5rem oklch(60% 0.16 60 / 0.35); }
+.op-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; opacity: 0; scale: 1.18; transition: opacity 0.5s ease; animation: op-settle 3.4s cubic-bezier(0.2, 0.6, 0.2, 1) 1s forwards; }
+.op-photo.op-seen { opacity: 1; }
+.op-curtain { position: absolute; top: 0; bottom: 0; width: 51%; background: linear-gradient(90deg, oklch(30% 0.13 8), oklch(40% 0.15 8) 50%, oklch(28% 0.12 8)); box-shadow: inset 0 0 0 1px oklch(81% 0.12 82 / 0.5); }
+.op-curtain::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 0.9rem, oklch(0% 0 0 / 0.18) 0.9rem 1.05rem); }
+.op-l { left: 0; animation: op-part-l 1.2s cubic-bezier(0.6, 0, 0.2, 1) 1.2s forwards; }
+.op-r { right: 0; animation: op-part-r 1.2s cubic-bezier(0.6, 0, 0.2, 1) 1.2s forwards; }
+.op-garland { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.op-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: op-draw 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards; }
+.op-lamps { display: flex; justify-content: center; gap: clamp(0.4rem, 2.5vw, 1.6rem); margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.op-lamps li { display: grid; justify-items: center; width: clamp(3.6rem, 15vw, 5rem); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(81% 0.12 82 / 0.55); animation: op-lit 0.4s ease calc(1.6s + var(--n) * 0.32s) forwards; }
+.op-lamps svg { width: 100%; height: auto; overflow: visible; }
+.op-flame { transform-box: fill-box; transform-origin: 50% 100%; scale: 0; animation: op-flame 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) calc(1.6s + var(--n) * 0.32s) forwards, op-flicker 0.9s ease-in-out calc(2.2s + var(--n) * 0.32s) infinite alternate; }
+.op-halo { opacity: 0; animation: op-fade 0.6s ease calc(1.7s + var(--n) * 0.32s) forwards; }
+.op-name { margin: 0.5rem 0 0; font: 700 clamp(3.6rem, 15vw, 6.5rem)/1 var(--font-display); color: #fff; text-shadow: 0 4px 28px rgb(0 0 0 / 0.75); opacity: 0; animation: op-rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) 3.2s forwards; }
+.op-tag { margin: 0.4rem 0 0; font: italic 600 clamp(1.2rem, 4.4vw, 1.7rem)/1.2 var(--font-display); color: var(--color-zari); opacity: 0; animation: op-rise 0.7s ease 3.5s forwards; }
+@keyframes op-out { to { opacity: 0; visibility: hidden; } }
+@keyframes op-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes op-rise { from { opacity: 0; translate: 0 1rem; } to { opacity: 1; translate: 0 0; } }
+@keyframes op-draw { to { stroke-dashoffset: 0; } }
+@keyframes op-settle { to { scale: 1; } }
+@keyframes op-part-l { to { translate: -105% 0; } }
+@keyframes op-part-r { to { translate: 105% 0; } }
+@keyframes op-lit { to { color: oklch(86% 0.13 85); } }
+@keyframes op-flame { to { scale: 1; } }
+@keyframes op-flicker { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (max-height: 560px) { .op-lamps li span { display: none; } .op-tag { display: none; } }
