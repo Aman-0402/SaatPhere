@@ -56,3 +56,7 @@ Phones get rendered pictures and load three.js only on "Open in 3D". The opening
 ## Still to do
 
 - A real planner's name, phone, address, prices and photos of their own events before use.
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
